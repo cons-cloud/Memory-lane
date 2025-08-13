@@ -1,43 +1,431 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" class="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    
+    <!-- ===== CACHE CONTROL POUR CHROME ===== -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    
+    <!-- ===== META TAGS SEO OPTIMISÉS ===== -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="theme-color" content="#667eea" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Memory Lane - Plateforme de souvenirs numériques enrichis avec contexte émotionnel, environnemental et relationnel. Créez, partagez et enrichissez vos souvenirs avec des applications tierces. API disponible pour intégrations." />
+    <meta name="keywords" content="souvenirs, mémoire, émotions, contexte, enrichissement, API, applications tierces, réseaux sociaux, santé mentale, journal intime, bien-être, psychologie" />
+    <meta name="author" content="Memory Lane" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    
+    <!-- ===== CANONICAL URL ===== -->
+    <link rel="canonical" href="https://memorylane.com" />
+    
+    <!-- ===== LANGUAGE AND REGION ===== -->
+    <meta name="language" content="French" />
+    <meta name="geo.region" content="FR" />
+    <meta name="geo.placename" content="France" />
+    
+    <!-- ===== SOCIAL MEDIA OPTIMIZATION ===== -->
+    <meta name="twitter:site" content="@memorylane" />
+    <meta name="twitter:creator" content="@memorylane" />
+    <meta name="twitter:image:alt" content="Memory Lane - Interface de gestion des souvenirs" />
+    
+    <!-- ===== ADDITIONAL SEO META TAGS ===== -->
+    <meta name="application-name" content="Memory Lane" />
+    <meta name="apple-mobile-web-app-title" content="Memory Lane" />
+    <meta name="msapplication-TileColor" content="#667eea" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    
+    <!-- ===== STRUCTURED DATA ENHANCED ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Memory Lane",
+      "description": "Plateforme de souvenirs numériques enrichis avec contexte émotionnel, environnemental et relationnel",
+      "url": "https://memorylane.com",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "description": "Essai gratuit d'un mois"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Memory Lane",
+        "url": "https://memorylane.com"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1250"
+      },
+      "featureList": [
+        "Gestion des souvenirs numériques",
+        "Contexte émotionnel",
+        "Intégrations API",
+        "Partage social",
+        "Analytics avancées"
+      ],
+      "screenshot": "https://memorylane.com/screenshot.png",
+      "softwareVersion": "1.0.0",
+      "releaseNotes": "Version initiale avec toutes les fonctionnalités de base"
+    }
+    </script>
+    
+    <!-- ===== ORGANIZATION STRUCTURED DATA ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Memory Lane",
+      "url": "https://memorylane.com",
+      "logo": "https://memorylane.com/logo.png",
+      "sameAs": [
+        "https://twitter.com/memorylane",
+        "https://facebook.com/memorylane",
+        "https://linkedin.com/company/memorylane"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "support@memorylane.com",
+        "availableLanguage": "French"
+      }
+    }
+    </script>
+    
+    <!-- ===== OPEN GRAPH / FACEBOOK ===== -->
+    <meta property="og:title" content="Memory Lane - Souvenirs Numériques Enrichis" />
+    <meta property="og:description" content="Créez et enrichissez vos souvenirs numériques avec un contexte émotionnel, environnemental et relationnel." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://memorylane.com" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Memory Lane" />
+    <meta property="og:locale" content="fr_FR" />
+    
+    <!-- ===== TWITTER CARD ===== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Memory Lane - Souvenirs Numériques Enrichis" />
+    <meta name="twitter:description" content="Créez et enrichissez vos souvenirs numériques avec un contexte émotionnel, environnemental et relationnel." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/twitter-image.jpg" />
+    
+    <!-- ===== STRUCTURED DATA / JSON-LD ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Memory Lane",
+      "description": "Plateforme de souvenirs numériques enrichis avec contexte émotionnel, environnemental et relationnel",
+      "url": "https://memorylane.com",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Memory Lane"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1250"
+      }
+    }
+    </script>
+    
+    <!-- ===== SECURITY HEADERS ===== -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+    
+    <!-- ===== PERFORMANCE OPTIMIZATIONS ===== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://espngnsyyfutfumwvvhv.supabase.co" />
+    
+    <!-- ===== FONTS OPTIMISÉS ===== -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
+    
+    <!-- ===== PWA MANIFEST ===== -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Memory Lane" />
+    
+    <!-- ===== SERVICE WORKER ===== -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+    
+    <!-- ===== PERFORMANCE MONITORING ===== -->
+    <script>
+      // Performance monitoring
+      window.addEventListener('load', () => {
+        if ('performance' in window) {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          console.log('Page load time:', perfData.loadEventEnd - perfData.loadEventStart, 'ms');
+        }
+      });
+    </script>
+    
+    <!-- ===== THEME INITIALIZATION ===== -->
+    <script>
+      // Initialize theme based on user preference
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme');
+        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const html = document.documentElement;
+        
+        // Apply theme
+        if (savedTheme) {
+          if (savedTheme === 'dark') {
+            html.classList.add('dark');
+          } else {
+            html.classList.remove('dark');
+          }
+        } else {
+          // Use system preference
+          if (systemPrefersDark) {
+            html.classList.add('dark');
+          } else {
+            html.classList.remove('dark');
+          }
+        }
+        
+        console.log('Theme initialized:', savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+      });
+    </script>
+    
+    <title>Memory Lane - Souvenirs Numériques Enrichis</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <!-- ===== NOSCRIPT FALLBACK ===== -->
+    <noscript>
+      <div style="padding: 20px; text-align: center; background: #f8f9fa; border: 1px solid #dee2e6; margin: 20px; border-radius: 8px;">
+        <h2>JavaScript requis</h2>
+        <p>Memory Lane nécessite JavaScript pour fonctionner. Veuillez activer JavaScript dans votre navigateur.</p>
+      </div>
+    </noscript>
+    
+    <!-- ===== MAIN APP CONTAINER ===== -->
+    <div id="root" role="application" aria-label="Memory Lane Application"></div>
+    
+    <!-- ===== PERFORMANCE OPTIMIZATIONS ===== -->
+    <script>
+      // Lazy loading for images
+      if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.remove('lazy');
+              imageObserver.unobserve(img);
+            }
+          });
+        });
+        
+        document.addEventListener('DOMContentLoaded', () => {
+          const lazyImages = document.querySelectorAll('img[data-src]');
+          lazyImages.forEach(img => imageObserver.observe(img));
+        });
+      }
+      
+      // Preload critical resources
+      const criticalResources = [
+        '/static/js/bundle.js',
+        '/static/css/main.css'
+      ];
+      
+      criticalResources.forEach(resource => {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.href = resource;
+        link.as = resource.endsWith('.js') ? 'script' : 'style';
+        document.head.appendChild(link);
+      });
+    </script>
+    
+    <!-- ===== ERROR BOUNDARY ===== -->
+    <script>
+      window.addEventListener('error', (event) => {
+        console.error('Global error:', event.error);
+        // Send to error tracking service
+        if (window.gtag) {
+          gtag('event', 'exception', {
+            description: event.error?.message || 'Unknown error',
+            fatal: false
+          });
+        }
+      });
+      
+      window.addEventListener('unhandledrejection', (event) => {
+        console.error('Unhandled promise rejection:', event.reason);
+        // Send to error tracking service
+        if (window.gtag) {
+          gtag('event', 'exception', {
+            description: event.reason?.message || 'Unhandled promise rejection',
+            fatal: false
+          });
+        }
+      });
+    </script>
+    
+    <!-- ===== ANALYTICS (OPTIONAL) ===== -->
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID', {
+        page_title: 'Memory Lane',
+        page_location: window.location.href
+      });
+    </script>
+    
+    <!-- ===== PWA INSTALL PROMPT ===== -->
+    <script>
+      let deferredPrompt;
+      
+      // Fonction pour afficher le bouton d'installation
+      function showInstallButton() {
+        const installButton = document.getElementById('install-app');
+        if (installButton) {
+          installButton.style.display = 'block';
+          installButton.style.opacity = '1';
+          installButton.style.pointerEvents = 'auto';
+          console.log('Install button shown');
+        }
+      }
+      
+      // Fonction pour masquer le bouton d'installation
+      function hideInstallButton() {
+        const installButton = document.getElementById('install-app');
+        if (installButton) {
+          installButton.style.display = 'none';
+          installButton.style.opacity = '0';
+          installButton.style.pointerEvents = 'none';
+          console.log('Install button hidden');
+        }
+      }
+      
+      // Vérifier si l'app est déjà installée
+      function checkIfInstalled() {
+        if (window.matchMedia('(display-mode: standalone)').matches || 
+            window.navigator.standalone === true) {
+          console.log('App is already installed');
+          hideInstallButton();
+          return true;
+        }
+        return false;
+      }
+      
+      // Événement beforeinstallprompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        console.log('beforeinstallprompt triggered');
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Afficher le bouton d'installation
+        showInstallButton();
+      });
+      
+      // Gestion du clic sur le bouton d'installation
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM loaded, setting up install button');
+        
+        // Vérifier si l'app est déjà installée
+        if (!checkIfInstalled()) {
+          // Attendre un peu avant de vérifier les conditions d'installation
+          setTimeout(() => {
+            // Si pas d'événement beforeinstallprompt après 2 secondes, 
+            // on peut quand même afficher le bouton pour les navigateurs qui le supportent
+            const installButton = document.getElementById('install-app');
+            if (installButton && installButton.style.display === 'none') {
+              console.log('No beforeinstallprompt event, checking manual install');
+              // Pour Chrome/Edge, on peut essayer d'afficher le bouton
+              if (navigator.userAgent.includes('Chrome') || navigator.userAgent.includes('Edge')) {
+                showInstallButton();
+              }
+            }
+          }, 2000);
+        }
+        
+        const installButton = document.getElementById('install-app');
+        if (installButton) {
+          installButton.addEventListener('click', async () => {
+            console.log('Install button clicked');
+            
+            if (deferredPrompt) {
+              try {
+                // Afficher la boîte de dialogue d'installation
+                deferredPrompt.prompt();
+                
+                // Attendre la réponse de l'utilisateur
+                const { outcome } = await deferredPrompt.userChoice;
+                
+                if (outcome === 'accepted') {
+                  console.log('User accepted the install prompt');
+                  hideInstallButton();
+                } else {
+                  console.log('User dismissed the install prompt');
+                }
+                
+                // Nettoyer
+                deferredPrompt = null;
+              } catch (error) {
+                console.error('Error showing install prompt:', error);
+              }
+            } else {
+              // Fallback pour les navigateurs qui ne supportent pas beforeinstallprompt
+              console.log('No deferred prompt, trying manual install');
+              if (navigator.userAgent.includes('Chrome') || navigator.userAgent.includes('Edge')) {
+                // Ouvrir le menu d'installation manuellement
+                alert('Pour installer l\'application, cliquez sur l\'icône d\'installation dans la barre d\'adresse de votre navigateur.');
+              }
+            }
+          });
+        }
+      });
+      
+      // Gestion de l'installation réussie
+      window.addEventListener('appinstalled', () => {
+        console.log('PWA was installed');
+        hideInstallButton();
+      });
+      
+      // Vérifier périodiquement si l'app est installée
+      setInterval(() => {
+        if (checkIfInstalled()) {
+          hideInstallButton();
+        }
+      }, 5000);
+    </script>
   </body>
 </html>
